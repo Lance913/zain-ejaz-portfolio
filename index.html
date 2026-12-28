@@ -306,7 +306,7 @@ html.fx-build body .fx-on.fx-on.fx-on{animation-duration:.55s!important}
 html #fxLayer .fx-box{transition-duration:.25s!important}
 html #fxLayer{transition-duration:.4s!important}
 </style>
-<script>(function(){try{document.documentElement.classList.add('fx-build');setTimeout(function(){document.documentElement.classList.remove('fx-build')},9000)}catch(e){}})();</script>
+<script>(function(){try{document.documentElement.classList.add('fx-build');setTimeout(function(){if(!window.__fxStarted)document.documentElement.classList.remove('fx-build')},12000)}catch(e){}})();</script>
 </head>
 <body>
 <div id="progress"></div>
@@ -373,6 +373,55 @@ html #fxLayer{transition-duration:.4s!important}
     <span class="mq">REISift <b>•</b></span><span class="mq">DataSift <b>•</b></span><span class="mq">GoHighLevel <b>•</b></span><span class="mq">BatchLeads <b>•</b></span><span class="mq">PropStream <b>•</b></span><span class="mq">Zapier <b>•</b></span><span class="mq">Twilio <b>•</b></span><span class="mq">REI Reply <b>•</b></span><span class="mq">Launch Control <b>•</b></span><span class="mq">Excel &amp; Sheets <b>•</b></span><span class="mq">HTML / CSS / JavaScript <b>•</b></span><span class="mq">Three.js <b>•</b></span><span class="mq">Node.js <b>•</b></span><span class="mq">MongoDB <b>•</b></span>
   </div></div>
 </header>
+<script>
+(function(){
+  var root=document.documentElement;
+  if(!root.classList.contains('fx-build'))return;window.__fxStarted=true;
+  var sel=['nav .brand','.hero .pill','.hero h1','nav .nav-links','.hero .role','.hero .hero-art','.hero .lead','nav .btn','.hero .hero-ctas','.hero .hero-stats','.hero .marquee'];
+  var targets=sel.map(function(s){return document.querySelector(s)}).filter(Boolean);
+  var crew=[['#E30613','Zain'],['#2563EB','Design'],['#10B981','Code'],['#F59E0B','Data'],['#8B5CF6','CRM']];
+  if(innerWidth<600)crew=crew.slice(0,3);
+  var layer=document.createElement('div');layer.id='fxLayer';
+  var skip=document.createElement('button');skip.id='fxSkip';skip.type='button';skip.textContent='Skip intro';
+  document.body.appendChild(layer);document.body.appendChild(skip);
+  var done=false,timers=[];
+  function T(f,ms){timers.push(setTimeout(f,ms))}
+  function finish(){
+    if(done)return;done=true;timers.forEach(clearTimeout);
+    targets.forEach(function(t){t.classList.add('fx-on')});
+    layer.style.transition='opacity .4s';layer.style.opacity='0';skip.remove();
+    setTimeout(function(){layer.remove();root.classList.remove('fx-build');targets.forEach(function(t){t.classList.remove('fx-on')})},650);
+  }
+  skip.addEventListener('click',finish);
+  var W=innerWidth,H=innerHeight;
+  var starts=[[-40,H*.3],[W+40,H*.15],[W*.5,H+40],[-40,H+40],[W+40,H*.8]];
+  var curs=crew.map(function(c,i){
+    var el=document.createElement('div');el.className='fx-cur';
+    el.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.4z" fill="'+c[0]+'" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="fx-tag" style="background:'+c[0]+'">'+c[1]+'</span>';
+    el.style.transform='translate('+starts[i][0]+'px,'+starts[i][1]+'px)';
+    layer.appendChild(el);return {el:el,color:c[0]};
+  });
+  function move(c,x,y,dur){c.el.style.setProperty('transition-duration',dur+'ms','important');c.el.style.transform='translate('+x+'px,'+y+'px)'}
+  var t0=350,step=420;
+  targets.forEach(function(t,i){
+    var c=curs[i%curs.length],at=t0+i*step;
+    T(function(){
+      var r=t.getBoundingClientRect();
+      if(r.bottom<0||r.top>H){t.classList.add('fx-on');return}
+      var box=document.createElement('div');box.className='fx-box';box.style.borderColor=c.color;
+      box.style.left=(r.left-6)+'px';box.style.top=(r.top-6)+'px';box.style.width=(r.width+12)+'px';box.style.height=(r.height+12)+'px';
+      layer.appendChild(box);
+      move(c,r.left+Math.min(r.width*.15,40),r.top+Math.min(r.height*.4,30),420);
+      T(function(){box.classList.add('show');move(c,r.right-8,r.bottom-6,520);t.classList.add('fx-on')},430);
+      T(function(){box.classList.remove('show');setTimeout(function(){box.remove()},300)},1150);
+    },at);
+  });
+  var end=t0+targets.length*step+1100;
+  T(function(){curs.forEach(function(c,i){move(c,starts[i][0],starts[i][1],600)})},end);
+  T(finish,end+650);
+})();
+</script>
+
 
 <!-- SERVICES / FIVERR GIGS -->
 <section id="gigs"><div class="wrap">
@@ -754,54 +803,5 @@ window.addEventListener('scroll',function(){
   document.getElementById('progress').style.width=s+'%';
 },{passive:true});
 </script>
-<script>
-(function(){
-  var root=document.documentElement;
-  if(!root.classList.contains('fx-build'))return;
-  var sel=['nav .brand','.hero .pill','.hero h1','nav .nav-links','.hero .role','.hero .hero-art','.hero .lead','nav .btn','.hero .hero-ctas','.hero .hero-stats','.hero .marquee'];
-  var targets=sel.map(function(s){return document.querySelector(s)}).filter(Boolean);
-  var crew=[['#E30613','Zain'],['#2563EB','Design'],['#10B981','Code'],['#F59E0B','Data'],['#8B5CF6','CRM']];
-  if(innerWidth<600)crew=crew.slice(0,3);
-  var layer=document.createElement('div');layer.id='fxLayer';
-  var skip=document.createElement('button');skip.id='fxSkip';skip.type='button';skip.textContent='Skip intro';
-  document.body.appendChild(layer);document.body.appendChild(skip);
-  var done=false,timers=[];
-  function T(f,ms){timers.push(setTimeout(f,ms))}
-  function finish(){
-    if(done)return;done=true;timers.forEach(clearTimeout);
-    targets.forEach(function(t){t.classList.add('fx-on')});
-    layer.style.transition='opacity .4s';layer.style.opacity='0';skip.remove();
-    setTimeout(function(){layer.remove();root.classList.remove('fx-build');targets.forEach(function(t){t.classList.remove('fx-on')})},650);
-  }
-  skip.addEventListener('click',finish);
-  var W=innerWidth,H=innerHeight;
-  var starts=[[-40,H*.3],[W+40,H*.15],[W*.5,H+40],[-40,H+40],[W+40,H*.8]];
-  var curs=crew.map(function(c,i){
-    var el=document.createElement('div');el.className='fx-cur';
-    el.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.4z" fill="'+c[0]+'" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="fx-tag" style="background:'+c[0]+'">'+c[1]+'</span>';
-    el.style.transform='translate('+starts[i][0]+'px,'+starts[i][1]+'px)';
-    layer.appendChild(el);return {el:el,color:c[0]};
-  });
-  function move(c,x,y,dur){c.el.style.setProperty('transition-duration',dur+'ms','important');c.el.style.transform='translate('+x+'px,'+y+'px)'}
-  var t0=350,step=420;
-  targets.forEach(function(t,i){
-    var c=curs[i%curs.length],at=t0+i*step;
-    T(function(){
-      var r=t.getBoundingClientRect();
-      if(r.bottom<0||r.top>H){t.classList.add('fx-on');return}
-      var box=document.createElement('div');box.className='fx-box';box.style.borderColor=c.color;
-      box.style.left=(r.left-6)+'px';box.style.top=(r.top-6)+'px';box.style.width=(r.width+12)+'px';box.style.height=(r.height+12)+'px';
-      layer.appendChild(box);
-      move(c,r.left+Math.min(r.width*.15,40),r.top+Math.min(r.height*.4,30),420);
-      T(function(){box.classList.add('show');move(c,r.right-8,r.bottom-6,520);t.classList.add('fx-on')},430);
-      T(function(){box.classList.remove('show');setTimeout(function(){box.remove()},300)},1150);
-    },at);
-  });
-  var end=t0+targets.length*step+1100;
-  T(function(){curs.forEach(function(c,i){move(c,starts[i][0],starts[i][1],600)})},end);
-  T(finish,end+650);
-})();
-</script>
-
 </body>
 </html>
